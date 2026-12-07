@@ -99,6 +99,32 @@ streamlit run frontend/streamlit_app.py
 
 The app opens at `http://localhost:8501`.
 
+## Deploy for free (Streamlit Community Cloud)
+
+The website runs the analysis engine inside itself when no separate backend
+address is set, so the whole app deploys as one free Streamlit app.
+
+1. Push this repository to GitHub.
+2. At https://share.streamlit.io choose **Create app → Deploy a public app from GitHub**.
+3. Pick this repository, branch `main`, main file `frontend/streamlit_app.py`,
+   and a custom URL. Under **Advanced settings** choose Python 3.12 and paste
+   your secrets (see below).
+4. In Supabase → Authentication → URL Configuration, set the Site URL to your
+   `https://<name>.streamlit.app` address and add `http://localhost:8501` as a
+   Redirect URL.
+
+Secrets (TOML):
+
+```toml
+SUPABASE_URL = "https://<project>.supabase.co"
+SUPABASE_KEY = "sb_secret_..."
+SUPABASE_ANON_KEY = "sb_publishable_..."
+GROQ_API_KEY = "gsk_..."
+AUTH_REDIRECT_URL = "https://<name>.streamlit.app"
+```
+
+`packages.txt` installs the Linux libraries needed for PDF export and file-type detection.
+
 ## Notes
 
 - **Never commit `.env` or `secrets.toml`** — they hold API keys. Both are in `.gitignore`; check before you push.

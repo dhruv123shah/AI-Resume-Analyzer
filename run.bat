@@ -39,6 +39,7 @@ goto wait_backend
 :backend_up
 echo Backend is running at http://localhost:8000
 echo Starting the website...
+set "BACKEND_URL=http://127.0.0.1:8000"
 start "ATS Frontend - close this window to stop" cmd /k ""%PY%" -m streamlit run frontend\streamlit_app.py --server.port 8501 --server.headless true"
 echo Waiting for the website to finish loading (this can take up to a minute)...
 set /a TRIES=0
