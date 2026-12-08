@@ -1,3 +1,4 @@
+import re
 from typing import Dict, List
 
 from rapidfuzz import fuzz, process
@@ -31,9 +32,17 @@ SKILL_ALIASES: Dict[str, str] = {
 }
 
 
+_SEPARATORS_RE = re.compile(r'[\s_-]+')
+
+
+def _clean(text: str) -> str:
+    # "Machine-Learning", "machine_learning" and "machine  learning" all become "machine learning"
+    return _SEPARATORS_RE.sub(' ', text.strip().lower()).strip()
+
+
 def normalize_skill(skill: str) -> str:
-    cleaned = skill.strip().lower()
-    return SKILL_ALIASES.get(cleaned, cleaned)
+    cleaned = _clean(skill)
+    return _clean(SKILL_ALIASES.get(cleaned, cleaned))
 
 
 def fuzzy_match_keywords(

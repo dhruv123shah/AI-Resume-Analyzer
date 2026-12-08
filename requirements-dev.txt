@@ -1,0 +1,4 @@
+# Light dependencies for the unit tests (the NLP models are not needed).
+pytest==8.4.2
+rapidfuzz>=3.0
+numpy

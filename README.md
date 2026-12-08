@@ -2,7 +2,7 @@
 
 [![Live Demo](https://img.shields.io/badge/Live_Demo-Open_the_app-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://dhruv-resume-analyzer.streamlit.app/)
 
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white) ![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=flat-square&logo=streamlit&logoColor=white) ![spaCy](https://img.shields.io/badge/spaCy-09A3D5?style=flat-square&logo=spacy&logoColor=white) ![Sentence Transformers](https://img.shields.io/badge/Sentence_Transformers-F7931E?style=flat-square) ![Groq LLM](https://img.shields.io/badge/Groq_LLM-F54703?style=flat-square) ![Supabase](https://img.shields.io/badge/Supabase-3ECF8E?style=flat-square&logo=supabase&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white) ![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=flat-square&logo=streamlit&logoColor=white) ![spaCy](https://img.shields.io/badge/spaCy-09A3D5?style=flat-square&logo=spacy&logoColor=white) ![Sentence Transformers](https://img.shields.io/badge/Sentence_Transformers-F7931E?style=flat-square) ![Groq LLM](https://img.shields.io/badge/Groq_LLM-F54703?style=flat-square) ![Supabase](https://img.shields.io/badge/Supabase-3ECF8E?style=flat-square&logo=supabase&logoColor=white) [![CI](https://github.com/dhruv123shah/AI-Resume-Analyzer/actions/workflows/ci.yml/badge.svg)](https://github.com/dhruv123shah/AI-Resume-Analyzer/actions/workflows/ci.yml)
 
 ### Find out why your resume isn't getting replies
 
@@ -150,12 +150,23 @@ AUTH_REDIRECT_URL = "https://<name>.streamlit.app"
 
 </details>
 
+## Tests
+
+The scoring rules and skill matching have unit tests. They run in a second and don't need the NLP models or any API keys:
+
+```bash
+pip install -r requirements-dev.txt
+pytest
+```
+
+They also run automatically on GitHub for every push.
+
 ## Good to know
 
 - **Never commit `.env` or `secrets.toml`**: they hold API keys. Both are in `.gitignore`; check before you push.
 - The first run downloads the Sentence Transformer model (~80 MB). It's cached afterwards.
 - A Groq key is required: the backend uses it to read the resume and job description. The default model is `openai/gpt-oss-120b`; set `GROQ_MODEL` in `.env` to change it.
-- `jupyter notebooks/` is for experimentation and isn't required to run the app.
+- `notebooks/` holds the experiments behind the model choices (data exploration, BERT embeddings and fine-tuning). They aren't needed to run the app.
 
 ## What I'd add next
 

@@ -1,2 +1,5 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Keep notebooks out of the language stats (the app itself is Python)
+*.ipynb linguist-documentation
