@@ -4,47 +4,63 @@
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white) ![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=flat-square&logo=streamlit&logoColor=white) ![spaCy](https://img.shields.io/badge/spaCy-09A3D5?style=flat-square&logo=spacy&logoColor=white) ![Sentence Transformers](https://img.shields.io/badge/Sentence_Transformers-F7931E?style=flat-square) ![Groq LLM](https://img.shields.io/badge/Groq_LLM-F54703?style=flat-square) ![Supabase](https://img.shields.io/badge/Supabase-3ECF8E?style=flat-square&logo=supabase&logoColor=white)
 
-A web app that scores how well a resume matches a job description and returns actionable feedback. Built with FastAPI + Streamlit, using spaCy and Sentence Transformers for NLP and the Groq API for LLM-generated suggestions.
+### Find out why your resume isn't getting replies
+
+## Why I built it
+
+Most companies use software called an **ATS** (applicant tracking system) to filter resumes before a person ever reads them. If your resume doesn't use the right words for the job, or the software can't read it properly, it gets rejected and you never find out why.
+
+**AI Resume Analyzer** shows you what that software sees. Upload your resume, paste the job post, and you get a score plus a clear list of what to fix.
 
 ## What it does
 
-1. Upload a resume (PDF / DOC / DOCX) and paste a job description.
-2. The backend parses the resume, extracts skills and experience, and compares them to the JD using semantic similarity.
-3. You get an ATS score, a breakdown by category (formatting, keywords, content, skill validation, ATS compatibility), and LLM-written suggestions for what to improve.
-4. Past analyses are saved to your account so you can revisit them.
+1. **Upload your resume** (PDF, DOC or DOCX) and **paste the job description**.
+2. The app **reads your resume**: your skills, experience, education and sections.
+3. It **compares your resume with the job** by meaning, not just exact words. For example, it knows "built REST APIs" is close to "backend API development".
+4. You get:
+   - ✅ An **ATS score**, with a breakdown for formatting, keywords, content, skills and ATS readability
+   - 🔍 **Skills the job asks for that your resume is missing**
+   - ✍️ **Suggestions written by AI** on what to change, section by section
+   - 📄 A **PDF report** you can download
+   - 🕓 **Saved history**, so you can compare versions of your resume
+
+## How it works
+
+| Step | What happens | Tool |
+|---|---|---|
+| Read the file | Pulls the text out of your PDF or Word file | pdfplumber, python-docx |
+| Understand the text | Finds skills, job titles and sections | spaCy, Groq LLM |
+| Compare with the job | Measures how close the meaning is | Sentence Transformers (`all-MiniLM-L6-v2`) |
+| Score it | Combines everything into one ATS score | Python scoring rules |
+| Explain it | Writes clear, specific suggestions | Groq API (`openai/gpt-oss-120b`) |
+| Save it | Stores your account and past results | Supabase (Postgres + login) |
 
 ## Tech stack
 
-- **Frontend:** Streamlit
+- **Website:** Streamlit
 - **Backend:** FastAPI (Python)
-- **NLP:** spaCy (`en_core_web_md`), Sentence Transformers (`all-MiniLM-L6-v2`)
-- **LLM:** Groq API (`openai/gpt-oss-120b` by default)
-- **Auth + Database:** Supabase (email/password and Google OAuth)
-- **PDF report export:** WeasyPrint + Jinja2
+- **Language understanding:** spaCy (`en_core_web_md`), Sentence Transformers
+- **AI suggestions:** Groq API
+- **Login and database:** Supabase (email/password and Google sign-in)
+- **PDF reports:** WeasyPrint + Jinja2
 
-## Project structure
+## Try it
 
-```
-ai-resume-ats/
-├── backend/              FastAPI app, NLP services, API routes
-├── frontend/             Streamlit app, views, components
-├── jupyter notebooks/    Research and dataset prep (not used at runtime)
-├── requirements.txt      Combined backend + frontend dependencies
-└── .env.example          Template for environment variables
-```
+**Online:** open the [live demo](https://dhruv-resume-analyzer.streamlit.app/) and create a free account. If the app is asleep, click the wake-up button and wait about 30 seconds.
 
-## Quick start (Windows)
+**On Windows (easiest):**
 
-1. Double-click **`install.bat`**. It sets up Python, installs every package and model, and creates a `.env` file for your keys (it opens in Notepad — fill it in and save).
+1. Double-click **`install.bat`**. It sets up Python, installs every package and model, and creates a `.env` file for your keys (it opens in Notepad: fill it in and save).
 2. Double-click **`run.bat`**. It starts the backend and the website and opens `http://localhost:8501` in your browser. Close the two server windows to stop the app.
 
-## Manual setup
+<details>
+<summary><b>Manual setup (any system)</b></summary>
 
 ### 1. Clone and create a virtual environment
 
 ```bash
-git clone <repo-url>
-cd ai-resume-ats
+git clone https://github.com/dhruv123shah/AI-Resume-Analyzer.git
+cd AI-Resume-Analyzer
 python -m venv venv
 source venv/bin/activate         # Windows: venv\Scripts\activate
 ```
@@ -103,7 +119,10 @@ streamlit run frontend/streamlit_app.py
 
 The app opens at `http://localhost:8501`.
 
-## Deploy for free (Streamlit Community Cloud)
+</details>
+
+<details>
+<summary><b>Deploy your own copy for free (Streamlit Community Cloud)</b></summary>
 
 The website runs the analysis engine inside itself when no separate backend
 address is set, so the whole app deploys as one free Streamlit app.
@@ -129,9 +148,17 @@ AUTH_REDIRECT_URL = "https://<name>.streamlit.app"
 
 `packages.txt` installs the Linux libraries needed for PDF export and file-type detection.
 
-## Notes
+</details>
 
-- **Never commit `.env` or `secrets.toml`** — they hold API keys. Both are in `.gitignore`; check before you push.
+## Good to know
+
+- **Never commit `.env` or `secrets.toml`**: they hold API keys. Both are in `.gitignore`; check before you push.
 - The first run downloads the Sentence Transformer model (~80 MB). It's cached afterwards.
 - A Groq key is required: the backend uses it to read the resume and job description. The default model is `openai/gpt-oss-120b`; set `GROQ_MODEL` in `.env` to change it.
 - `jupyter notebooks/` is for experimentation and isn't required to run the app.
+
+## What I'd add next
+
+- A tailored cover letter for each job post
+- Side-by-side comparison of two resume versions
+- Support for more languages
