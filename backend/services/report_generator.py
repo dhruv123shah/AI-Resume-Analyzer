@@ -1,10 +1,11 @@
 import os
 from datetime import datetime
-from jinja2 import Environment, FileSystemLoader
+from jinja2 import Environment, FileSystemLoader, select_autoescape
 from typing import Dict
 
 TEMPLATE_DIR = os.path.join(os.path.dirname(__file__), '..', 'templates')
-env = Environment(loader=FileSystemLoader(TEMPLATE_DIR))
+# Autoescape so text from resumes, job posts or the AI can't inject HTML into the reports.
+env = Environment(loader=FileSystemLoader(TEMPLATE_DIR), autoescape=select_autoescape(['html']))
 
 def format_date(value, fmt='%B %d, %Y at %I:%M %p'):
     """Convert ISO timestamp string → human-readable date string."""
