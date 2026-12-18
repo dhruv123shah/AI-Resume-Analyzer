@@ -15,4 +15,6 @@ jobs:
           python-version: "3.11"
           cache: pip
       - run: pip install -r requirements-dev.txt
+      - name: Lint (catches undefined names, unused code and syntax errors)
+        run: ruff check --select F,E9 --exclude '*.ipynb' .
       - run: pytest -q

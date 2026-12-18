@@ -1,16 +1,10 @@
 import logging
-from typing import List, Optional
 
 from fastapi import APIRouter, Depends, File, Form, HTTPException, Request, UploadFile
 from starlette.concurrency import run_in_threadpool
 
 from backend.api.auth import get_current_user
 from backend.models.schemas import AnalysisResponse, ComponentScores, JDComparison, SkillValidationDetails
-from backend.utils.file_utils import (
-    get_default_grammar_results,
-    get_default_location_results,
-    get_default_skill_validation_results,
-)
 
 logger = logging.getLogger('ats_resume_scorer')
 
@@ -28,9 +22,6 @@ async def analyze_resume(
     job_description: str = Form('', description='Job description text (optional)'),
     user_id: str = Depends(get_current_user),
 ):
-    warnings: List[str] = []
-
-
     nlp      = request.app.state.nlp
     embedder = request.app.state.embedder
 
@@ -40,8 +31,6 @@ async def analyze_resume(
         filename   = resume.filename or 'resume'
 
         from backend.services.resume_parser import (
-            FileParsingError,
-            FileValidationError,
             parse_resume_file,
         )
 
@@ -70,7 +59,6 @@ async def analyze_resume(
         logger.error(f'Full analysis pipeline failed: {exc}')
         raise HTTPException(status_code=500, detail=f'Analysis pipeline failed: {exc}')
 
-    from backend.models.schemas import ComponentScores
 
     #Extract jd_comparison details
     jd_comparison_result = None

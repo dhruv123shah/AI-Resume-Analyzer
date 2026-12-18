@@ -77,7 +77,7 @@ def analyze_resume(
         "resume": (resume_file.name, resume_file.getvalue(), resume_file.type),
     }
     data = {"job_description": job_description}
-    response = _request("POST", f"/api/v1/analyze-resume",
+    response = _request("POST", "/api/v1/analyze-resume",
         files=files,
         data=data,
         headers=_auth_headers(access_token),
@@ -88,7 +88,7 @@ def analyze_resume(
 
 
 def get_history(access_token: str) -> List[Dict[str, Any]]:
-    response = _request("GET", f"/api/v1/history",
+    response = _request("GET", "/api/v1/history",
         headers=_auth_headers(access_token),
         timeout=30,
     )
@@ -105,7 +105,7 @@ def delete_history_entry(analysis_id: str, access_token: str) -> None:
 
 
 def generate_pdf(analysis_data: Dict[str, Any], access_token: str) -> bytes:
-    response = _request("POST", f"/api/v1/generate-pdf",
+    response = _request("POST", "/api/v1/generate-pdf",
         json=analysis_data,
         headers=_auth_headers(access_token),
         timeout=60,

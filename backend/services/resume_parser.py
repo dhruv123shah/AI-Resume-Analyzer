@@ -1,6 +1,6 @@
 import io
 import magic
-from typing import Tuple, Optional, Tuple
+from typing import Tuple, Optional
 
 import pdfplumber
 from docx import Document
@@ -9,7 +9,6 @@ import PyPDF2
 from backend.utils.file_utils import(
     FileParsingError, 
     TextExtractionError, 
-    FileUploadError, 
     log_error, 
     log_warning, 
     log_info, 
@@ -21,9 +20,6 @@ from backend.core.config import (
     MAX_FILE_SIZE_MB, 
     SUPPORTED_MIME_TYPES
 )
-
-class FileParsingError(Exception):
-    pass
 
 class FileValidationError(Exception):
     pass
@@ -210,23 +206,21 @@ def extract_text(file_data:bytes, file_type:str)->str:
         return extract_text_from_doc(file_data)
     else:
         raise FileValidationError(
-            f'invalid file type: {file_type}. supported types are: pdf, docx and doc'
-
-
+            f'Invalid file type: {file_type}. Supported types are: pdf, docx and doc.'
         )
     
 def parse_resume_file(file_data: bytes, filename:str)->Tuple[str, dict]:
-    log_info(f'parsing file :{filename}', context='parse_Resume_file')
+    log_info(f'Parsing file: {filename}', context='parse_resume_file')
 
     #phase01:validate file
     try:
         is_valid, error_msg, file_type=validate_file(file_data, filename)
         if not is_valid:
-            log_warning(f'valiudation failed for file {filename}', context='parse_resume_file')
+            log_warning(f'validation failed for file {filename}', context='parse_resume_file')
             raise FileValidationError(error_msg)
     
-    except FileValidationError as e:
-        raise 
+    except FileValidationError:
+        raise
 
     except Exception as e:
         log_error(e, context='parse_resume_file_validation')

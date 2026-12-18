@@ -1,8 +1,7 @@
-import io
 import logging
 
 try:
-    from weasyprint import HTML, CSS
+    from weasyprint import HTML
     WEASYPRINT_INSTALLED = True
 except ImportError:
     WEASYPRINT_INSTALLED = False
