@@ -1,5 +1,6 @@
 # Light dependencies for the unit tests (the NLP models are not needed).
-pytest==8.4.2
+pytest>=9.0.3,<10
 rapidfuzz>=3.0
 numpy
+jinja2>=3.1
 ruff==0.17.8
