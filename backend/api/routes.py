@@ -3,7 +3,7 @@ import logging
 from fastapi import APIRouter, Depends, File, Form, HTTPException, Request, UploadFile
 from starlette.concurrency import run_in_threadpool
 
-from backend.api.auth import get_current_user
+from backend.api.auth import get_current_user, get_optional_user
 from backend.models.schemas import AnalysisResponse, ComponentScores, JDComparison, SkillValidationDetails
 
 logger = logging.getLogger('ats_resume_scorer')
@@ -20,7 +20,7 @@ async def analyze_resume(
     request: Request,
     resume: UploadFile = File(..., description='Resume file — PDF or DOCX, max 5 MB'),
     job_description: str = Form('', description='Job description text (optional)'),
-    user_id: str = Depends(get_current_user),
+    user_id: str | None = Depends(get_optional_user),
 ):
     nlp      = request.app.state.nlp
     embedder = request.app.state.embedder
@@ -103,11 +103,13 @@ async def analyze_resume(
     )
 
 
-    try:
-        from backend.database.supabase_db import save_analysis
-        await save_analysis(user_id, filename, result)
-    except Exception as exc:
-        logger.warning(f'History save failed (non-blocking): {exc}')
+    # Guests get their results but nothing is saved; signed-in users get History.
+    if user_id:
+        try:
+            from backend.database.supabase_db import save_analysis
+            await save_analysis(user_id, filename, result)
+        except Exception as exc:
+            logger.warning(f'History save failed (non-blocking): {exc}')
 
     return response
 
@@ -153,7 +155,7 @@ async def delete_history_entry(
 @router.post('/generate-pdf')
 async def generate_pdf(
     data: AnalysisResponse,
-    user_id: str = Depends(get_current_user),
+    user_id: str | None = Depends(get_optional_user),
 ):
     from backend.services.report_generator import generate_html_reports
     from backend.services.pdf_export import generate_combined_pdf

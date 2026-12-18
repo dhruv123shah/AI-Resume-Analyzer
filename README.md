@@ -22,7 +22,7 @@ Most companies use software called an **ATS** (applicant tracking system) to fil
    - 🔍 **Skills the job asks for that your resume is missing**
    - ✍️ **Suggestions written by AI** on what to change, section by section
    - 📄 A **PDF report** you can download
-   - 🕓 **Saved history**, so you can compare versions of your resume
+   - 🕓 **Saved history** (if you sign in), so you can compare versions of your resume
 
 ## How it works
 
@@ -46,7 +46,7 @@ Most companies use software called an **ATS** (applicant tracking system) to fil
 
 ## Try it
 
-**Online:** open the [live demo](https://dhruv-resume-analyzer.streamlit.app/) and create a free account. If the app is asleep, click the wake-up button and wait about 30 seconds.
+**Online:** open the [live demo](https://dhruv-resume-analyzer.streamlit.app/) and upload a resume. No account is needed; create a free one only if you want your results saved to History. If the app is asleep, click the wake-up button and wait about 30 seconds.
 
 **On Windows (easiest):**
 

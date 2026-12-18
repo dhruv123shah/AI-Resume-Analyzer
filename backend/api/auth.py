@@ -106,3 +106,16 @@ def get_current_user(
             detail='Token missing subject claim',
         )
     return user_id
+
+
+def get_optional_user(
+    creds: HTTPAuthorizationCredentials | None = Depends(_bearer_scheme),
+) -> str | None:
+    """Like get_current_user, but lets guests through (returns None).
+
+    Used where signing in only adds something extra, like saving results to
+    History. A token that is sent but invalid is still rejected.
+    """
+    if creds is None or not creds.credentials:
+        return None
+    return get_current_user(creds)

@@ -125,7 +125,7 @@ def _render_export_buttons(analysis: dict) -> None:
                 with st.spinner("Generating PDF on backend..."):
                     pdf_bytes = api_client.generate_pdf(
                         analysis,
-                        access_token=st.session_state["access_token"],
+                        access_token=st.session_state.get("access_token"),
                     )
                 st.session_state["scorer_pdf_bytes"] = pdf_bytes
             except requests.RequestException as exc:
@@ -187,8 +187,7 @@ def render() -> None:
 
     access_token = st.session_state.get("access_token")
     if not access_token:
-        st.warning("⚠️ Sign in from the sidebar to analyze a resume.")
-        return
+        st.caption("You're trying it as a guest. Sign in from the sidebar to save your results to History.")
 
     _, mid, _ = st.columns([1, 2, 1])
     with mid:

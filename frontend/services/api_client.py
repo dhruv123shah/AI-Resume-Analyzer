@@ -58,8 +58,9 @@ def _request(method: str, path: str, timeout: int = 60, **kwargs) -> requests.Re
     return _as_requests_response(client.request(method, path, **kwargs))
 
 
-def _auth_headers(access_token: str) -> Dict[str, str]:
-    return {"Authorization": f"Bearer {access_token}"}
+def _auth_headers(access_token: str | None) -> Dict[str, str]:
+    # Guests have no token; the analysis still works, it just isn't saved.
+    return {"Authorization": f"Bearer {access_token}"} if access_token else {}
 
 
 def health_check() -> Dict[str, Any]:
@@ -70,7 +71,7 @@ def health_check() -> Dict[str, Any]:
 
 def analyze_resume(
     resume_file,
-    access_token: str,
+    access_token: str | None,
     job_description: str = "",
 ) -> Dict[str, Any]:
     files = {
@@ -104,7 +105,7 @@ def delete_history_entry(analysis_id: str, access_token: str) -> None:
     response.raise_for_status()
 
 
-def generate_pdf(analysis_data: Dict[str, Any], access_token: str) -> bytes:
+def generate_pdf(analysis_data: Dict[str, Any], access_token: str | None) -> bytes:
     response = _request("POST", "/api/v1/generate-pdf",
         json=analysis_data,
         headers=_auth_headers(access_token),
