@@ -6,7 +6,7 @@ warnings.filterwarnings("ignore")
 
 MODULES = [
     "fastapi", "uvicorn", "pydantic", "multipart", "dotenv", "spacy",
-    "sentence_transformers", "numpy", "rapidfuzz", "pdfplumber", "PyPDF2",
+    "sentence_transformers", "numpy", "rapidfuzz", "pdfplumber", "pypdf",
     "docx", "magic", "jinja2", "httpx", "groq", "jwt", "streamlit",
     "requests", "supabase",
 ]
