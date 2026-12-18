@@ -50,6 +50,10 @@ def _secret(key: str, section: str = 'supabase') -> str:
 SUPABASE_URL = _secret('SUPABASE_URL')
 SUPABASE_ANON_KEY = _secret('SUPABASE_ANON_KEY')
 
+# Google sign-in only works after the Google provider is set up in the Supabase
+# dashboard, so the button stays hidden until GOOGLE_SIGNIN_ENABLED=true is set.
+GOOGLE_SIGNIN_ENABLED = _secret('GOOGLE_SIGNIN_ENABLED').strip().lower() in ('1', 'true', 'yes')
+
 OAUTH_REDIRECT_URL = (
     os.getenv('AUTH_REDIRECT_URL')
     or _secret('redirect_uri', 'google_oauth')

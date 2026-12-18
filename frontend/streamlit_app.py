@@ -97,7 +97,7 @@ with st.sidebar:
                 st.session_state[k] = None
             st.rerun()
     else:
-        # Signed-out state: tabs for sign-in vs sign-up + Google OAuth button.
+        # Signed-out state: tabs for sign-in vs sign-up (+ optional Google button).
         if st.session_state.auth_error:
             st.error(st.session_state.auth_error)
             st.session_state.auth_error = None
@@ -143,18 +143,19 @@ with st.sidebar:
                     st.session_state.user_email    = result["email"]
                 st.rerun()
 
-        st.markdown("<div style='text-align:center; margin: 8px 0; color:#94a3b8;'>or</div>",
-                    unsafe_allow_html=True)
-
-        oauth = supabase_client.google_oauth_url()
-        if "error" in oauth:
-            st.caption(f"Google sign-in unavailable: {oauth['error']}")
-        else:
-            st.link_button(
-                "Continue with Google",
-                url=oauth["url"],
-                use_container_width=True,
-            )
+        # Only shown once Google sign-in is set up in Supabase (see README).
+        if supabase_client.GOOGLE_SIGNIN_ENABLED:
+            st.markdown("<div style='text-align:center; margin: 8px 0; color:#94a3b8;'>or</div>",
+                        unsafe_allow_html=True)
+            oauth = supabase_client.google_oauth_url()
+            if "error" in oauth:
+                st.caption(f"Google sign-in unavailable: {oauth['error']}")
+            else:
+                st.link_button(
+                    "Continue with Google",
+                    url=oauth["url"],
+                    use_container_width=True,
+                )
 
 # Main content area - render based on current view
 if st.session_state.current_view == 'landing':

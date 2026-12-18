@@ -41,7 +41,7 @@ Most companies use software called an **ATS** (applicant tracking system) to fil
 - **Backend:** FastAPI (Python)
 - **Language understanding:** spaCy (`en_core_web_md`), Sentence Transformers
 - **AI suggestions:** Groq API
-- **Login and database:** Supabase (email/password and Google sign-in)
+- **Login and database:** Supabase (email and password; Google sign-in can be turned on)
 - **PDF reports:** WeasyPrint + Jinja2
 
 ## Try it
@@ -94,7 +94,7 @@ You need:
 
 - A **Supabase** project — grab `SUPABASE_URL`, `SUPABASE_KEY` (service role), and `SUPABASE_ANON_KEY` from Project Settings → API.
 - A **Groq** API key from [console.groq.com](https://console.groq.com).
-- (Optional) Google OAuth set up in the Supabase dashboard if you want Google sign-in.
+- (Optional) Google sign-in: set up the Google provider in the Supabase dashboard, then add `GOOGLE_SIGNIN_ENABLED=true` to `.env` (or Streamlit secrets) to show the button.
 - (When deployed) `ALLOWED_ORIGINS` set to your frontend's URL so the API accepts its requests.
 
 The Streamlit frontend also reads Supabase config from `frontend/.streamlit/secrets.toml`. Copy `frontend/.streamlit/secrets.toml.example` to `frontend/.streamlit/secrets.toml` and fill it in.
